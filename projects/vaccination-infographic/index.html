@@ -9,7 +9,7 @@
     --forest: #174a3d; --rule: #d4dacf; font-family: "DM Sans", system-ui, sans-serif; }
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--paper); color: var(--ink); }
-  h1, h2, p { margin: 0; }
+  h1, h2, h3, p { margin: 0; }
   a { color: inherit; text-underline-offset: 3px; }
   :focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
   .wrap { width: min(1040px, calc(100% - 40px)); margin-inline: auto; }
@@ -17,7 +17,7 @@
     border-bottom: 6px solid #e4b65e; }
   .eyebrow { font-size: .77rem; font-weight: 750; letter-spacing: .14em; text-transform: uppercase; }
   .hero .eyebrow { color: #f3cd87; }
-  h1, h2 { font-family: "DM Serif Display", Georgia, serif; font-weight: 400; }
+  h1, h2, h3 { font-family: "DM Serif Display", Georgia, serif; font-weight: 400; }
   h1 { max-width: 15ch; margin: .3em 0 .24em; font-size: clamp(2.55rem, 7.5vw, 5.4rem);
     line-height: .98; letter-spacing: -.042em; }
   .deck { max-width: 59ch; line-height: 1.6; color: #f1f3de; }
@@ -50,25 +50,38 @@
   .bar-fill { display: block; width: var(--coverage); height: 100%; border-radius: inherit;
     background: var(--forest); }
   .fact-note { color: var(--muted); font-size: .86rem; }
-  .odds-bars { gap: 0; }
-  .odds-bars .bar-track { position: relative; height: .75rem;
-    --reference-share: calc(100% / 4.2); --odds-red: #c48372;
-    background: linear-gradient(to right, var(--odds-red) var(--reference-share),
-      #174a3d24 var(--reference-share)); }
-  .odds-bars .nearer-fill { position: absolute; inset: 0 0 0 auto;
-    width: calc(100% - var(--reference-share)); border-radius: 0;
-    background: #245b50; transform-origin: left center; }
-  .odds-bars .nearer-label { text-align: right; }
-  .medical-icon { width: 3rem; height: 3rem; margin-block: .35rem; color: #922e22; }
+  .odds-bars { margin-block: .45rem; }
+  .odds-bars .bar-label { flex-wrap: wrap; row-gap: 0; }
+  .odds-bars .bar-track { height: .62rem; }
+  .odds-bars .bar-fill { transform-origin: left center; }
+  .odds-bars .reference-fill { width: calc(100% / 3.2); background: #9d5b49; }
+  .odds-bars .nearer-fill { width: 100%; background: #245b50; }
+  .odds-bars strong { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .medical-icon { width: 2.5rem; height: 2.5rem; color: #922e22; }
+  .facility-stat { display: flex; align-items: center; gap: .65rem; }
+  .facility-track { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px;
+    width: min(100%, 175px); margin-block: .35rem; }
+  .facility-track span { height: .65rem; border-radius: 3px; border: 1px solid #a96c61; }
+  .facility-track .affected { background: #922e22; border-color: #922e22; }
+  .section-note { margin-top: .65rem; line-height: 1.5; color: var(--muted); }
+  .impact { margin-top: clamp(20px, 3vw, 32px); padding: clamp(18px, 3vw, 30px);
+    border-radius: 18px; background: var(--forest); color: #fff9e9; }
+  .impact h3 { margin-bottom: .3rem; font-size: clamp(1.4rem, 3vw, 1.85rem); }
+  .impact p { max-width: 68ch; line-height: 1.45; color: #f1f3de; }
+  .determinants-title { margin-top: clamp(22px, 3.5vw, 36px);
+    font-size: clamp(1.45rem, 3.5vw, 2.1rem); line-height: 1.1; }
+  .determinants { gap: clamp(14px, 2.5vw, 28px); margin-top: 1rem;
+    margin-bottom: clamp(28px, 4vw, 44px); }
+  .determinants .section-note { margin: 0; font-size: .95rem; }
   .map-card { background: #eaf3f5; border: 1px solid var(--rule);
     border-radius: 20px; overflow: hidden; }
   #coverage-map { display: block; width: 100%; height: 720px; border: 0;
     background: inherit; border-radius: inherit; }
   .response { grid-template-columns: minmax(0, 1fr); max-width: 710px; margin-inline: auto; }
-  .response .bubble p:last-child { max-width: 50ch; }
-  .strategies { list-style: none; padding: 0; grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .strategies .bubble { min-height: 170px; padding: 26px clamp(16px, 2.8vw, 36px);
+  .strategies, .determinants { list-style: none; padding: 0; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .strategies .bubble, .determinants .bubble { min-height: 170px; padding: 26px clamp(16px, 2.8vw, 36px);
     border-radius: clamp(34px, 6vw, 76px); }
+  .determinants .bubble { min-height: 130px; padding-block: 20px; font-size: 1.04rem; }
   .strategy-icon { width: 3.5rem; height: 3.5rem; color: var(--forest); fill: none;
     stroke: currentColor; stroke-width: 1.45; stroke-linecap: round; stroke-linejoin: round; }
   .takeaway { margin-top: clamp(26px, 4vw, 42px); padding: clamp(32px, 6vw, 64px) clamp(20px, 5vw, 50px);
@@ -82,8 +95,9 @@
   details summary { cursor: pointer; font-weight: 700; }
   footer li { margin-top: .55rem; line-height: 1.4; }
   @media (max-width: 610px) {
-    .facts, .strategies { grid-template-columns: 1fr; }
+    .facts, .strategies, .determinants { grid-template-columns: 1fr; }
     .bubble { min-height: 0; }
+    .determinants .bubble { min-height: 0; }
   }
   @media (prefers-reduced-motion: reduce) { .bubble { transform: none; transition: none; } }
   @media print { .bubble { transform: none; box-shadow: none; } .fact-slot, .map-card { break-inside: avoid; } }
@@ -328,7 +342,7 @@ drawMap();
             <span class="bar-track" aria-hidden="true"><span class="bar-fill" style="--coverage: 85%"></span></span>
           </div>
         </div>
-        <p class="fact-note">2025</p>
+        <p class="fact-note">15 percentage point gap · 2025</p>
       </article></div>
       <div class="fact-slot"><article class="bubble gold" aria-label="Lowest estimated coverage in Central Africa">
         <p class="eyebrow">Lowest Coverage in Central Africa</p>
@@ -337,45 +351,72 @@ drawMap();
         <p class="fact-note">2025</p>
       </article></div>
     </div>
+    <aside class="impact" aria-labelledby="impact-title">
+      <h3 id="impact-title">Why the Gap Matters</h3>
+      <p>Missed doses leave more infants vulnerable to diseases that can cause severe illness or death.</p>
+    </aside>
   </section>
 
   <section aria-labelledby="barriers-title">
     <h2 id="barriers-title">When Vaccination Is Hard to Reach</h2>
+    <h3 class="determinants-title" id="determinants-title">Social Determinants of Health</h3>
+    <p class="section-note">Everyday conditions shape whether families can get to a vaccination visit.</p>
+    <ul class="facts determinants" role="list" aria-labelledby="determinants-title">
+      <li class="fact-slot"><div class="bubble gold">
+        <p><strong>Where Families Live</strong></p><p class="section-note">Long trips to vaccination sites</p>
+      </div></li>
+      <li class="fact-slot"><div class="bubble rose">
+        <p><strong>Community Safety</strong></p><p class="section-note">Armed conflict disrupts clinics</p>
+      </div></li>
+      <li class="fact-slot"><div class="bubble mint">
+        <p><strong>Working Conditions</strong></p><p class="section-note">Clinic hours overlap with work</p>
+      </div></li>
+    </ul>
     <div class="facts">
       <div class="fact-slot"><article class="bubble gold" aria-label="Distance to vaccination sites in Cameroon">
         <p class="eyebrow">Travel Distance</p>
-        <div class="coverage-bars odds-bars" id="distance-odds">
-          <div class="bar-label">
-            <span>&gt;5 km</span>
-            <span class="nearer-label">&lt;5 km · <strong>3.2x</strong></span>
+        <p id="odds-title"><strong>Odds of completing vaccination</strong></p>
+        <div class="coverage-bars odds-bars" id="distance-odds" role="group" aria-labelledby="odds-title">
+          <div>
+            <div class="bar-label"><span>More than 5 km away</span><strong>1× (reference)</strong></div>
+            <span class="bar-track" aria-hidden="true"><span class="bar-fill reference-fill"></span></span>
           </div>
-          <span class="bar-track" aria-hidden="true"><span class="bar-fill nearer-fill"></span></span>
+          <div>
+            <div class="bar-label"><span>Less than 5 km away</span><strong>3.2× the odds</strong></div>
+            <span class="bar-track" aria-hidden="true"><span class="bar-fill nearer-fill"></span></span>
+          </div>
         </div>
-        <p>Adjusted odds of completing vaccination by distance to clinic</p>
-        <p class="fact-note">Nkambe, Cameroon · 2020</p>
+        <p class="fact-note">Distance from a vaccination site · Nkambe, Cameroon · 2020</p>
       </article></div>
       <div class="fact-slot"><article class="bubble rose" aria-label="Conflict-related disruptions in the Democratic Republic of the Congo">
-        <p class="eyebrow">Conflict</p>
-        <p class="stat">60%</p>
-        <!-- Original medical facility icon. Free to use, modify, and redistribute. -->
-        <svg class="medical-icon" viewBox="0 0 48 48" aria-hidden="true" fill="none"
-          stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M5 42h38M8 42V24l8-6m16 0 8 6v18"/>
-          <path d="M16 42V9a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v33M21 42V31h6v11M18.5 17h11M24 11.5v11"/>
-        </svg>
-        <p>Health facilities partly or fully out of operation in conflict-affected areas</p>
+        <p class="eyebrow">Armed Conflict</p>
+        <div class="facility-stat">
+          <!-- Original medical facility icon. Free to use, modify, and redistribute. -->
+          <svg class="medical-icon" viewBox="0 0 48 48" aria-hidden="true" fill="none"
+            stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 42h38M8 42V24l8-6m16 0 8 6v18"/>
+            <path d="M16 42V9a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v33M21 42V31h6v11M18.5 17h11M24 11.5v11"/>
+          </svg>
+          <p class="stat">60%</p>
+        </div>
+        <div class="facility-track" aria-hidden="true">
+          <span class="affected"></span><span class="affected"></span><span class="affected"></span><span></span><span></span>
+        </div>
+        <p>of health facilities in conflict zones partly or fully closed. Army–M23 clashes disrupted vaccinations.</p>
         <p class="fact-note">DR Congo · 2024</p>
       </article></div>
     </div>
   </section>
 
   <section class="response-section" aria-labelledby="response-title">
-    <h2 id="response-title">Catch-Up Programs Help Unvaccinated Children</h2>
+    <h2 id="response-title">Catch-Up Vaccination</h2>
+    <p class="section-note">Catch-up vaccination gives children vaccine doses they missed on the routine schedule.</p>
     <div class="facts response">
       <div class="fact-slot"><article class="bubble mint" aria-label="UNICEF-supported vaccination in the Democratic Republic of the Congo">
-        <p class="eyebrow">Catch-Up Vaccination</p>
+        <p class="eyebrow">UNICEF-Supported Example</p>
         <p class="stat"><span id="catch-up-count" aria-hidden="true">123,747</span><span class="bar-accessible">123,747</span></p>
-        <p>Zero-dose children vaccinated in four DR Congo provinces · 2025</p>
+        <p>Zero-dose children were identified and vaccinated.</p>
+        <p class="fact-note">Four provinces in DR Congo · 2025</p>
       </article></div>
     </div>
   </section>
@@ -388,6 +429,7 @@ drawMap();
           <path d="m2.5 11 9.5-8 9.5 8M5 9v11h14V9M10 20v-6h4v6"/>
         </svg>
         <p><strong>Vaccinate Closer to Home</strong></p>
+        <p class="fact-note">Bring doses to community sites</p>
       </div></li>
       <li class="fact-slot"><div class="bubble gold">
         <svg class="strategy-icon" viewBox="0 0 24 24" aria-hidden="true">
@@ -395,6 +437,7 @@ drawMap();
           <path d="M12 7v5l3.5 2"/>
         </svg>
         <p><strong>Offer Evening and Weekend Sessions</strong></p>
+        <p class="fact-note">Fit visits around caregivers’ work</p>
       </div></li>
       <li class="fact-slot"><div class="bubble rose">
         <svg class="strategy-icon" viewBox="0 0 24 24" aria-hidden="true">
@@ -402,6 +445,7 @@ drawMap();
           <circle cx="6" cy="17" r="2"/><circle cx="18" cy="17" r="2"/>
         </svg>
         <p><strong>Improve Vaccine Storage and Delivery</strong></p>
+        <p class="fact-note">Reduce shortages and cancellations</p>
       </div></li>
     </ul>
     <p class="takeaway"><strong>Support local outreach, flexible clinic hours, and reliable vaccine delivery.</strong>
@@ -415,9 +459,12 @@ drawMap();
     <ul>
       <li><a href="https://data.unicef.org/resources/dataset/immunization/">WHO–UNICEF immunization estimates, 2025 revision</a>. Central Africa refers to the African Union grouping. The global estimate includes Central Africa.</li>
       <li><a href="https://cdn.who.int/media/docs/default-source/immunization/immunization-coverage/wuenic_notes.pdf">WHO–UNICEF country notes</a>. The Central African Republic estimate uses changes in reported doses while final survey results were pending.</li>
-      <li><a href="https://link.springer.com/article/10.1186/s12982-026-02580-z">Nkambe health district study</a>. The distance chart compares adjusted odds of completing vaccination in a local study of 385 children.</li>
+      <li><a href="https://www.who.int/news-room/fact-sheets/detail/immunization-coverage">WHO immunization coverage fact sheet</a>. Explains the protection provided by the DTP series.</li>
+      <li><a href="https://www.who.int/health-topics/social-determinants-of-health">WHO overview of social determinants of health</a>.</li>
+      <li><a href="https://link.springer.com/article/10.1186/s12982-026-02580-z">Nkambe health district study</a>. The chart uses the unadjusted odds ratio from section 3.4 (3.2, 95% CI 1.81–5.83). The 2020 survey involved 385 children.</li>
       <li><a href="https://www.unicef.org/media/170891/file/Democratic-Republic-of-the-Congo-Humanitarian-Situation-Report-No.2%2C-31-December-2024.pdf">UNICEF DR Congo humanitarian report, 2024</a>. The 60% estimate applies to facilities in conflict-affected areas, where the report also documents disruptions to routine vaccination.</li>
-      <li><a href="https://www.unicef.org/drcongo/en/media/14836/file/DRC-EndYearResults-2025.pdf">UNICEF DR Congo programme results, 2025</a>.</li>
+      <li><a href="https://www.who.int/teams/immunization-vaccines-and-biologicals/essential-programme-on-immunization/implementation/catch-up-vaccination/">WHO guidance on catch-up vaccination</a>.</li>
+      <li><a href="https://www.unicef.org/drcongo/en/media/14836/file/DRC-EndYearResults-2025.pdf">UNICEF DR Congo programme results, 2025</a>. Zero-dose status is typically measured by the absence of a first DTP dose.</li>
       <li><a href="https://www.gavi.org/vaccineswork/drc-local-solutions-bring-vaccines-families">Gavi’s account of local vaccination strategies in DR Congo</a>. These examples are reported separately from the UNICEF programme total.</li>
       <li><a href="https://unstats.un.org/sdgs/metadata/files/Metadata-03-0b-01.pdf">UN indicator 3.b.1 metadata</a> and <a href="https://data.unicef.org/topic/child-health/immunization/">UNICEF immunization statistics and the 2030 benchmark</a>.</li>
     </ul>
@@ -538,7 +585,7 @@ drawMap();
       nearerFill.style.transform = "";
       distanceAnimation = nearerFill.animate?.(
         [
-          {transform: "scaleX(0)", backgroundColor: "var(--odds-red)"},
+          {transform: "scaleX(0)", backgroundColor: "#9d5b49"},
           {transform: "scaleX(0.55)", backgroundColor: "#d9b34c", offset: 0.55},
           {transform: "scaleX(1)", backgroundColor: "#245b50"}
         ],
